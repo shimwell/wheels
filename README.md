@@ -96,6 +96,14 @@ python -m pip install festim==2.1
 
 This was tested in a clean Python 3.12 container with a steady-state FESTIM solve and VTX output.
 
+The MPI-enabled ADIOS2 Python package is no longer hosted here. Since ADIOS2 2.13.0 it is published on PyPI as `adios2-mpi`, so install it from there if you need the `adios2` Python module
+
+```
+python -m pip install adios2-mpi
+```
+
+Import `mpi4py` or `dolfinx` before `adios2`, so that the MPI library from the `mpich` wheel is already loaded.
+
 Some things worth knowing about these PETSc builds
 - They are built Fortran free with SuperLU_DIST rather than MUMPS as the parallel direct solver, because the MPI wheels on PyPI ship no Fortran bindings.
 - Intel MPI will not work with them. PETSc built against MPICH references `MPIX_Irecv_enqueue`, and Intel MPI is MPICH ABI compatible but does not implement the enqueue extensions.
